@@ -15,10 +15,9 @@ type Paper = {
 export function ResearchPapers({ index }: { index: string }) {
   return (
     <Section
-      id="research"
       index={index}
       label="Research"
-      title="Papers"
+      title="The Observatory"
       description="Measurement studies in security, privacy, and attack-surface analysis."
     >
       <div>

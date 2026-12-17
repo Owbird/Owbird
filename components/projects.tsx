@@ -15,10 +15,9 @@ type Project = {
 export function Projects({ index }: { index: string }) {
   return (
     <Section
-      id="work"
       index={index}
       label="Work"
-      title="Engineering Projects"
+      title="The Workshop"
       description="Systems, security, and infrastructure artifacts."
       className="border-t-0"
       action={

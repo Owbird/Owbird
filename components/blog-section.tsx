@@ -11,10 +11,9 @@ export async function BlogSection({ index }: { index: string }) {
 
   return (
     <Section
-      id="blog"
       index={index}
       label="Writing"
-      title="Blog"
+      title="The Archive"
       description="A personal log of ideas, experiments, and things I’m figuring out."
       action={
         <Link
