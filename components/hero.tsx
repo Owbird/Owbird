@@ -5,7 +5,7 @@ import { name } from "@/lib/utils";
 const links = [
   { href: "https://github.com/owbird", label: "GitHub" },
   { href: "https://linkedin.com/in/obed-forkuo", label: "LinkedIn" },
-  { href: "mailto:me@owbird.dev", label: "Email" },
+  { href: "mailto:fork.obed@gmail.com", label: "Email" },
 ];
 
 export function Hero() {

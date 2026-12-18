@@ -37,7 +37,7 @@ export default function Home() {
         <nav aria-label="Primary" className={styles.nav}>
           <a href="#explore">Explore</a>
           <a href="#about">About</a>
-          <a href="mailto:me@owbird.dev">Contact <ArrowUpRight size={13} aria-hidden /></a>
+          <a href="mailto:fork.obed@gmail.com">Contact <ArrowUpRight size={13} aria-hidden /></a>
         </nav>
       </header>
 
@@ -108,7 +108,7 @@ export default function Home() {
               <div className={styles.profiles}>
                 <a href="https://github.com/owbird">GitHub <ArrowUpRight size={16} aria-hidden /></a>
                 <a href="https://linkedin.com/in/obed-forkuo">LinkedIn <ArrowUpRight size={16} aria-hidden /></a>
-                <a href="mailto:me@owbird.dev">Contact <ArrowUpRight size={16} aria-hidden /></a>
+                <a href="mailto:fork.obed@gmail.com">Contact <ArrowUpRight size={16} aria-hidden /></a>
               </div>
             </section>
           </Chapter>

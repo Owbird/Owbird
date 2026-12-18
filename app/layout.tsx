@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: [{ url: "/opengraph-image", alt: "Obed D. A. Forkuo and the Owbird mark" }],
     title: `${name}`,
     description:
       "Designing secure systems, developer tooling, and distributed platforms for emerging markets.",
