@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { formatBlogDate, getAllPostSlugs, getPostBySlug } from "@/lib/blog";
 
+export const dynamic = "force-static";
 export const alt = "Blog post preview";
 export const size = {
   width: 1200,
