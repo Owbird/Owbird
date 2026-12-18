@@ -53,7 +53,6 @@ export default function Home() {
           <IdentityLogo hero />
         </div>
         <div className={styles.heroContent}>
-          <p className={styles.eyebrow}><span /> Independent digital universe / 001</p>
           <h1 id="universe-heading">
             <span className={styles.greetingLine}>Hi,</span>{" "}
             <span className={styles.greetingLine}>I'm Obed<span className={styles.greetingPeriod}>.</span></span>

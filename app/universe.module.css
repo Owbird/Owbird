@@ -3,7 +3,7 @@
   --panel: #0e151f;
   --ink: #f0f4fa;
   --muted: #a2adbd;
-  --signal: #f47a32;
+  --signal: #54d88d;
   --line: #293441;
   --intro-reveal: 950ms;
   --header-height: 4.65rem;
@@ -12,6 +12,10 @@
   color: var(--ink);
   background: var(--void);
 }
+
+:global(html):has(.universe) { scrollbar-width: none; }
+
+:global(html):has(.universe)::-webkit-scrollbar { display: none; }
 
 .universe :is(a, button):focus-visible {
   outline: 2px solid #78bce8;
@@ -54,7 +58,7 @@
   background: var(--void);
 }
 
-.nav, .status, .eyebrow, .heroActions, .sectionHeading > span, .sectors small, .kicker, .footer {
+.nav, .status, .heroActions, .sectionHeading > span, .sectors small, .kicker, .footer {
   font-family: var(--font-mono), monospace;
   font-size: 0.69rem;
   letter-spacing: 0.12em;
@@ -156,7 +160,7 @@
   width: 155%;
   aspect-ratio: 1;
   translate: -50% -50%;
-  background: radial-gradient(circle, #d08d6127, #6ea6db20 34%, transparent 66%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--signal) 16%, transparent), #6ea6db20 34%, transparent 66%);
 }
 
 .emblemOrbit {
@@ -170,7 +174,7 @@
 .emblemOrbit:nth-child(2) {
   inset: 13%;
   transform: rotate(24deg) scaleY(0.64);
-  border-color: #f4a46b75;
+  border-color: color-mix(in srgb, var(--signal) 46%, transparent);
 }
 
 .emblemOrbit:nth-child(3) {
@@ -187,7 +191,7 @@
   transform: rotate(30deg);
 }
 
-.emblemOrbit:nth-child(2) span { color: #ffc394; }
+.emblemOrbit:nth-child(2) span { color: #a4f0bf; }
 .emblemOrbit:nth-child(3) span { display: none; }
 
 .emblemOrbit span::before {
@@ -251,15 +255,13 @@
 
 .heroContent a { pointer-events: auto; }
 
-.eyebrow, .status > span {
+.status > span {
   display: flex;
   align-items: center;
   gap: 0.65rem;
 }
 
-.eyebrow { color: #b7c3d1; }
-
-.eyebrow span, .status i {
+.status i {
   width: 0.43rem;
   height: 0.43rem;
   background: var(--signal);
@@ -317,7 +319,7 @@
   font-weight: 700;
 }
 
-.primary:hover { background: #ffa06a; }
+.primary:hover { background: #86e9ad; }
 .primary, .secondary { white-space: nowrap; }
 
 .status {
@@ -328,7 +330,7 @@
   color: var(--muted);
 }
 
-.status i { width: 0.34rem; height: 0.34rem; box-shadow: 0 0 0.65rem #f47a3290; }
+.status i { width: 0.34rem; height: 0.34rem; box-shadow: 0 0 0.65rem color-mix(in srgb, var(--signal) 56%, transparent); }
 .explore { padding: 3rem var(--gutter) 3.6rem; }
 .sectionHeading { gap: 1rem; margin-bottom: 1.25rem; }
 .sectionHeading h2, .profile h2 { font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 650; letter-spacing: -0.055em; }
@@ -469,9 +471,9 @@
   --highlight: #92c7ec;
 }
 
-:is(.chapter, .chapterVisual)[data-destination="workshop"] { --atmosphere: #39231b; --highlight: #f49b65; }
+:is(.chapter, .chapterVisual)[data-destination="workshop"] { --atmosphere: #173727; --highlight: #63dca0; }
 :is(.chapter, .chapterVisual)[data-destination="archive"] { --atmosphere: #2c2440; --highlight: #bdadde; }
-:is(.chapter, .chapterVisual)[data-destination="identity"] { --atmosphere: #302322; --highlight: #f0ac91; }
+:is(.chapter, .chapterVisual)[data-destination="identity"] { --atmosphere: #1b3329; --highlight: #a3e9be; }
 
 .chapterContent { min-width: 0; }
 .chapterContent > section { padding: 0; border: 0; }
@@ -562,8 +564,8 @@
 
 .chapterVisual[data-destination="workshop"] .structure span {
   inset: 20%;
-  border-color: #f49b659c;
-  background: repeating-linear-gradient(90deg, transparent 0 16%, #f49b6526 16% 17%);
+  border-color: color-mix(in srgb, var(--highlight) 61%, transparent);
+  background: repeating-linear-gradient(90deg, transparent 0 16%, color-mix(in srgb, var(--highlight) 15%, transparent) 16% 17%);
   transform: translate3d(-8%, 8%, -88px);
 }
 
@@ -571,8 +573,8 @@
 .chapterVisual[data-destination="workshop"] .structure span:nth-child(3) {
   transform: translate3d(8%, -8%, 88px);
   background:
-    linear-gradient(135deg, #ed8d521c, transparent),
-    repeating-linear-gradient(0deg, transparent 0 16%, #f49b652c 16% 17%);
+    linear-gradient(135deg, color-mix(in srgb, var(--highlight) 11%, transparent), transparent),
+    repeating-linear-gradient(0deg, transparent 0 16%, color-mix(in srgb, var(--highlight) 17%, transparent) 16% 17%);
 }
 
 .chapterVisual[data-destination="archive"] .structure span {
@@ -591,8 +593,8 @@
   display: block;
   width: 100%;
   overflow: visible;
-  color: #f3e5de;
-  filter: drop-shadow(0 0 1.5rem #f0ac914a);
+  color: #e4f4eb;
+  filter: drop-shadow(0 0 1.5rem color-mix(in srgb, var(--signal) 29%, transparent));
 }
 
 .identityBirdLeft { --arrival-x: -15%; --arrival-angle: -9deg; }
