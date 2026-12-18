@@ -4,6 +4,7 @@ import { ArrowDown, ArrowDownRight, ArrowUpRight, BookOpen, CircleUserRound, Orb
 
 import { BlogSection } from "@/components/blog-section";
 import { ChapterDiagrams, ChapterVisual, type Destination } from "@/components/chapter-diagrams";
+import { IdentityLogo } from "@/components/identity-logo";
 import { OrbitalHero } from "@/components/orbital-hero";
 import { Projects } from "@/components/projects";
 import { ResearchPapers } from "@/components/research-papers";
@@ -32,6 +33,9 @@ function Chapter({ id, destination, children }: { id: string; destination: Desti
 export default function Home() {
   return (
     <main className={styles.universe} id="top">
+      <div className={styles.splash} aria-hidden="true">
+        <IdentityLogo />
+      </div>
       <header className={styles.header}>
         <SiteLogo />
         <nav aria-label="Primary" className={styles.nav}>
