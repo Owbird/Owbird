@@ -1,0 +1,45 @@
+name: Publish personal website mirror
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-mirror
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build static website
+        env:
+          PAGES_EXPORT: '1'
+        run: |
+          rm -rf app/p
+          pnpm build
+          touch out/.nojekyll
+      - uses: actions/checkout@v4
+        with:
+          repository: Owbird/owbird.github.io
+          token: ${{ secrets.PAGES_MIRROR_TOKEN }}
+          path: mirror
+          ref: main
+      - name: Publish static export
+        run: |
+          rsync -a --delete --exclude=.git out/ mirror/
+          cd mirror
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m "Deploy ${GITHUB_SHA}"
+          git push origin HEAD:main
