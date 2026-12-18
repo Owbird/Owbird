@@ -3,33 +3,28 @@ import Link from "next/link";
 import { ArrowDown, ArrowDownRight, ArrowUpRight, BookOpen, CircleUserRound, Orbit, Workflow } from "lucide-react";
 
 import { BlogSection } from "@/components/blog-section";
+import { ChapterDiagrams, ChapterVisual, type Destination } from "@/components/chapter-diagrams";
 import { OrbitalHero } from "@/components/orbital-hero";
 import { Projects } from "@/components/projects";
 import { ResearchPapers } from "@/components/research-papers";
+import { SiteLogo } from "@/components/site-logo";
 import { name } from "@/lib/utils";
 import styles from "./universe.module.css";
 
 const showResearch = process.env.NODE_ENV !== "production";
 
-const sectors = [
-  { label: "Research", name: "The Observatory", href: "#research", icon: Orbit },
-  { label: "Software", name: "The Workshop", href: "#work", icon: Workflow },
-  { label: "Writing", name: "The Archive", href: "#blog", icon: BookOpen },
-  { label: "About", name: "The Identity", href: "#about", icon: CircleUserRound },
-].filter((sector) => showResearch || sector.href !== "#research");
-
-type Destination = "observatory" | "workshop" | "archive" | "identity";
+const sectors = ([
+  { label: "Research", name: "The Observatory", id: "research", destination: "observatory", icon: Orbit },
+  { label: "Software", name: "The Workshop", id: "work", destination: "workshop", icon: Workflow },
+  { label: "Writing", name: "The Archive", id: "blog", destination: "archive", icon: BookOpen },
+  { label: "About", name: "The Identity", id: "about", destination: "identity", icon: CircleUserRound },
+] as const).filter((sector) => showResearch || sector.id !== "research");
 
 function Chapter({ id, destination, children }: { id: string; destination: Destination; children: ReactNode }) {
   return (
     <div id={id} className={styles.chapter} data-destination={destination}>
       <div className={styles.chapterContent}>{children}</div>
-      <div className={styles.chapterVisual} aria-hidden="true">
-        <div className={styles.chapterStars} />
-        <div className={styles.chapterObject}>
-          <div className={styles.structure}><span /><span /><span /></div>
-        </div>
-      </div>
+      <ChapterVisual destination={destination} />
     </div>
   );
 }
@@ -38,10 +33,7 @@ export default function Home() {
   return (
     <main className={styles.universe} id="top">
       <header className={styles.header}>
-        <Link href="/" className={styles.wordmark} aria-label="Owbird home">
-          <span className={styles.mark} aria-hidden="true" />
-          owbird
-        </Link>
+        <SiteLogo />
         <nav aria-label="Primary" className={styles.nav}>
           <a href="#explore">Explore</a>
           <a href="#about">About</a>
@@ -54,11 +46,13 @@ export default function Home() {
         <OrbitalHero />
         <div className={styles.heroContent}>
           <p className={styles.eyebrow}><span /> Independent digital universe / 001</p>
-          <h1 id="universe-heading">Ideas become<br />systems<span>.</span></h1>
-          <p className={styles.subhead}>Systems become discoveries.</p>
-          <p className={styles.byline}>{name} <span>·</span> Software Engineer <span>·</span> Independent Researcher</p>
+          <h1 id="universe-heading">
+            <span className={styles.greetingLine}>Hi,</span>{" "}
+            <span className={styles.greetingLine}>I'm Obed<span className={styles.greetingPeriod}>.</span></span>
+          </h1>
+          <p className={styles.subhead}>Software Engineer · Independent Researcher</p>
           <div className={styles.heroActions}>
-            <a className={styles.primary} href="#explore">Enter universe <ArrowDownRight size={17} aria-hidden /></a>
+            <a className={styles.primary} href="#explore">Enter my world <ArrowDownRight size={17} aria-hidden /></a>
             <a className={styles.secondary} href="#about">View profile <ArrowUpRight size={15} aria-hidden /></a>
           </div>
         </div>
@@ -74,9 +68,9 @@ export default function Home() {
           <span>{showResearch ? "Four" : "Three"} destinations</span>
         </div>
         <ul className={styles.sectors}>
-          {sectors.map(({ label, name, href, icon: Icon }) => (
-            <li key={href}>
-              <Link href={href}>
+          {sectors.map(({ label, name, id, icon: Icon }) => (
+            <li key={id}>
+              <Link href={`#${id}`}>
                 <Icon size={24} strokeWidth={1.4} aria-hidden />
                 <span><small>{label}</small>{name}</span>
                 <ArrowUpRight size={16} aria-hidden />
@@ -87,29 +81,32 @@ export default function Home() {
       </section>
 
       <div className={styles.content}>
-        {showResearch && (
-          <Chapter id="research" destination="observatory">
-            <ResearchPapers index="01" />
+        <div className={styles.chapterTrack}>
+          {showResearch && (
+            <Chapter id="research" destination="observatory">
+              <ResearchPapers index="01" />
+            </Chapter>
+          )}
+          <Chapter id="work" destination="workshop">
+            <Projects index={showResearch ? "02" : "01"} />
           </Chapter>
-        )}
-        <Chapter id="work" destination="workshop">
-          <Projects index={showResearch ? "02" : "01"} />
-        </Chapter>
-        <Chapter id="blog" destination="archive">
-          <BlogSection index={showResearch ? "03" : "02"} />
-        </Chapter>
-        <Chapter id="about" destination="identity">
-          <section className={styles.profile}>
-            <p className={styles.kicker}>{showResearch ? "04" : "03"} / About</p>
-            <h2>The Identity</h2>
-            <p><strong>{name}</strong> is a software engineer and independent researcher designing secure infrastructure, developer tooling, and distributed platforms.</p>
-            <div className={styles.profiles}>
-              <a href="https://github.com/owbird">GitHub <ArrowUpRight size={16} aria-hidden /></a>
-              <a href="https://linkedin.com/in/obed-forkuo">LinkedIn <ArrowUpRight size={16} aria-hidden /></a>
-              <a href="mailto:me@owbird.dev">Contact <ArrowUpRight size={16} aria-hidden /></a>
-            </div>
-          </section>
-        </Chapter>
+          <Chapter id="blog" destination="archive">
+            <BlogSection index={showResearch ? "03" : "02"} />
+          </Chapter>
+          <Chapter id="about" destination="identity">
+            <section className={styles.profile}>
+              <p className={styles.kicker}>{showResearch ? "04" : "03"} / About</p>
+              <h2>The Identity</h2>
+              <p><strong>{name}</strong> is a software engineer and independent researcher designing secure infrastructure, developer tooling, and distributed platforms.</p>
+              <div className={styles.profiles}>
+                <a href="https://github.com/owbird">GitHub <ArrowUpRight size={16} aria-hidden /></a>
+                <a href="https://linkedin.com/in/obed-forkuo">LinkedIn <ArrowUpRight size={16} aria-hidden /></a>
+                <a href="mailto:me@owbird.dev">Contact <ArrowUpRight size={16} aria-hidden /></a>
+              </div>
+            </section>
+          </Chapter>
+        </div>
+        <ChapterDiagrams chapters={sectors.map(({ id, destination }) => ({ id, destination }))} />
       </div>
       <footer className={styles.footer}><span>© {new Date().getFullYear()} {name}</span><a href="#top">Back to top</a></footer>
     </main>

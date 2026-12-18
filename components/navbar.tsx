@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { SiteLogo } from "@/components/site-logo";
+
 const isProduction = process.env.NODE_ENV === "production";
 
 const links = [
@@ -11,13 +13,8 @@ const links = [
 export function Navbar() {
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-zinc-900/80 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-5">
-        <Link
-          href="/"
-          className="font-mono text-[13px] font-medium uppercase tracking-[0.3em] text-white transition-opacity hover:opacity-70"
-        >
-          Owbird
-        </Link>
+      <div className="mx-auto flex h-[60px] max-w-4xl items-center justify-between px-6">
+        <SiteLogo />
 
         <div className="flex items-center gap-7">
           {links.map((link) =>
