@@ -10,15 +10,16 @@ import { ResearchPapers } from "@/components/research-papers";
 import { SiteLogo } from "@/components/site-logo";
 import { name } from "@/lib/utils";
 import styles from "./universe.module.css";
+import { getResearchWorks, ORCID_ID } from "@/lib/orcid";
 
-const showResearch = process.env.NODE_ENV !== "production";
+export const dynamic = "force-static";
 
-const sectors = ([
+const allSectors = ([
   { label: "Research", name: "The Observatory", id: "research", destination: "observatory", icon: Orbit },
   { label: "Software", name: "The Workshop", id: "work", destination: "workshop", icon: Workflow },
   { label: "Writing", name: "The Archive", id: "blog", destination: "archive", icon: BookOpen },
   { label: "About", name: "The Identity", id: "about", destination: "identity", icon: CircleUserRound },
-] as const).filter((sector) => showResearch || sector.id !== "research");
+] as const);
 
 function Chapter({ id, destination, children }: { id: string; destination: Destination; children: ReactNode }) {
   return (
@@ -29,7 +30,10 @@ function Chapter({ id, destination, children }: { id: string; destination: Desti
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const works = await getResearchWorks();
+  const showResearch = works.length > 0;
+  const sectors = allSectors.filter((sector) => showResearch || sector.id !== "research");
   return (
     <main className={styles.universe} id="top">
       <header className={styles.header}>
@@ -91,7 +95,7 @@ export default function Home() {
         <div className={styles.chapterTrack}>
           {showResearch && (
             <Chapter id="research" destination="observatory">
-              <ResearchPapers index="01" />
+              <ResearchPapers index="01" works={works} />
             </Chapter>
           )}
           <Chapter id="work" destination="workshop">
@@ -108,7 +112,7 @@ export default function Home() {
               <div className={styles.profiles}>
                 <a href="https://github.com/owbird">GitHub <ArrowUpRight size={16} aria-hidden /></a>
                 <a href="https://linkedin.com/in/obed-forkuo">LinkedIn <ArrowUpRight size={16} aria-hidden /></a>
-                <a href="https://orcid.org/0009-0009-6741-7752" rel="me">ORCID <ArrowUpRight size={16} aria-hidden /></a>
+                <a href={`https://orcid.org/${ORCID_ID}`} rel="me">ORCID <ArrowUpRight size={16} aria-hidden /></a>
                 <a href="mailto:fork.obed@gmail.com">Contact <ArrowUpRight size={16} aria-hidden /></a>
               </div>
             </section>

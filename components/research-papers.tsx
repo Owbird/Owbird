@@ -2,27 +2,19 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Row, Section } from "@/components/section";
 import { TagList } from "@/components/tag";
-import papers from "@/content/research-papers.json";
+import type { ResearchWork } from "@/lib/orcid";
 
-type Paper = {
-  title: string
-  description: string
-  tags: string[]
-  year: string
-  url?: string
-}
-
-export function ResearchPapers({ index }: { index: string }) {
+export function ResearchPapers({ index, works }: { index: string; works: ResearchWork[] }) {
   return (
     <Section
       index={index}
       label="Research"
       title="The Observatory"
-      description="Measurement studies in security, privacy, and attack-surface analysis."
+      description="Public research works and datasets."
     >
       <div>
-        {(papers as Paper[]).map((paper) => (
-          <Row key={paper.title} meta={paper.year}>
+        {works.map((paper) => (
+          <Row key={paper.id} meta={paper.year}>
             {paper.url ? (
               <a
                 href={paper.url}
@@ -41,11 +33,11 @@ export function ResearchPapers({ index }: { index: string }) {
               </h3>
             )}
 
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-zinc-400">
-              {paper.description}
-            </p>
+            {paper.venue && <p className="mt-4 max-w-2xl text-sm leading-7 text-zinc-400">
+              {paper.venue}
+            </p>}
 
-            <TagList tags={paper.tags} />
+            <TagList tags={[paper.type]} />
           </Row>
         ))}
       </div>
