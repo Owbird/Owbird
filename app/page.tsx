@@ -57,7 +57,7 @@ export default function Home() {
             <span className={styles.greetingLine}>Hi,</span>{" "}
             <span className={styles.greetingLine}>I'm Obed<span className={styles.greetingPeriod}>.</span></span>
           </h1>
-          <p className={styles.subhead}>Software Engineer · Independent Researcher</p>
+          <p className={styles.subhead}>Software Engineer · Systems Researcher</p>
           <div className={styles.heroActions}>
             <a className={styles.primary} href="#explore">Enter my world <ArrowDownRight size={17} aria-hidden /></a>
             <a className={styles.secondary} href="#about">View profile <ArrowUpRight size={15} aria-hidden /></a>
@@ -104,10 +104,11 @@ export default function Home() {
             <section className={styles.profile}>
               <p className={styles.kicker}>{showResearch ? "04" : "03"} / About</p>
               <h2>The Identity</h2>
-              <p><strong>{name}</strong> is a software engineer and independent researcher designing secure infrastructure, developer tooling, and distributed platforms.</p>
+              <p><strong>{name}</strong> is a software engineer and systems researcher designing secure infrastructure, developer tooling, and distributed platforms.</p>
               <div className={styles.profiles}>
                 <a href="https://github.com/owbird">GitHub <ArrowUpRight size={16} aria-hidden /></a>
                 <a href="https://linkedin.com/in/obed-forkuo">LinkedIn <ArrowUpRight size={16} aria-hidden /></a>
+                <a href="https://orcid.org/0009-0009-6741-7752" rel="me">ORCID <ArrowUpRight size={16} aria-hidden /></a>
                 <a href="mailto:fork.obed@gmail.com">Contact <ArrowUpRight size={16} aria-hidden /></a>
               </div>
             </section>

@@ -31,7 +31,7 @@ export default function Image() {
             {name}
           </div>
           <div style={{ display: "flex", color: "#b1c2bf", fontSize: 23 }}>
-            Software Engineer · Independent Researcher
+            Software Engineer · Systems Researcher
           </div>
         </div>
         <div
