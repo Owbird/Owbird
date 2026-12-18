@@ -257,7 +257,7 @@
 
 .sectors {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: 1px;
   border: 1px solid var(--line);
   background: var(--line);
@@ -288,10 +288,6 @@
 .profile p:not(.kicker) { max-width: 36rem; margin: 0.75rem 0 1.25rem; color: var(--muted); }
 .profiles { display: flex; flex-wrap: wrap; gap: 0.9rem 1.5rem; }
 .footer { padding: 1.5rem var(--gutter); gap: 1rem; border-top: 1px solid var(--line); }
-
-@media (max-width: 890px) {
-  .sectors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 
 @media (max-width: 650px) {
   .header { height: 3.7rem; }
@@ -367,7 +363,6 @@
 }
 
 .chapter[data-destination="workshop"] { --atmosphere: #39231b; --highlight: #f49b65; }
-.chapter[data-destination="network"] { --atmosphere: #123134; --highlight: #83d2ce; }
 .chapter[data-destination="archive"] { --atmosphere: #2c2440; --highlight: #bdadde; }
 .chapter[data-destination="identity"] { --atmosphere: #302322; --highlight: #f0ac91; }
 
@@ -476,33 +471,6 @@
   background:
     linear-gradient(135deg, #ed8d521c, transparent),
     repeating-linear-gradient(0deg, transparent 0 16%, #f49b652c 16% 17%);
-}
-
-.chapter[data-destination="network"] .structure {
-  transform: rotate(-14deg);
-  background:
-    radial-gradient(circle at 21% 48%, #83d2ce 0 2%, transparent 4%),
-    radial-gradient(circle at 73% 20%, #83d2ce 0 2%, transparent 4%),
-    radial-gradient(circle at 74% 76%, #83d2ce 0 2%, transparent 4%);
-}
-
-.chapter[data-destination="network"] .structure span {
-  width: 62%;
-  height: 1px;
-  border: 0;
-  background: linear-gradient(90deg, transparent, #83d2ced0, transparent);
-  transform: rotate(-29deg);
-}
-
-.chapter[data-destination="network"] .structure span:nth-child(2) { transform: rotate(30deg); }
-.chapter[data-destination="network"] .structure span:nth-child(3) {
-  width: 16%;
-  height: auto;
-  aspect-ratio: 1;
-  border: 1px solid #83d2ce;
-  background: #193c40;
-  transform: rotate(45deg);
-  box-shadow: 0 0 2.5rem #83d2ce55;
 }
 
 .chapter[data-destination="archive"] .structure span {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowDownRight, ArrowUpRight, BookOpen, CircleUserRound, Network, Orbit, Workflow } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, BookOpen, CircleUserRound, Orbit, Workflow } from "lucide-react";
 
 import { BlogSection } from "@/components/blog-section";
 import { OrbitalHero } from "@/components/orbital-hero";
@@ -14,12 +14,11 @@ const showResearch = process.env.NODE_ENV !== "production";
 const sectors = [
   { label: "Research", name: "The Observatory", href: "#research", icon: Orbit },
   { label: "Software", name: "The Workshop", href: "#work", icon: Workflow },
-  { label: "Infrastructure", name: "The Network", href: "#infrastructure", icon: Network },
   { label: "Writing", name: "The Archive", href: "#blog", icon: BookOpen },
   { label: "About", name: "The Identity", href: "#about", icon: CircleUserRound },
 ].filter((sector) => showResearch || sector.href !== "#research");
 
-type Destination = "observatory" | "workshop" | "network" | "archive" | "identity";
+type Destination = "observatory" | "workshop" | "archive" | "identity";
 
 function Chapter({ id, destination, children }: { id: string; destination: Destination; children: ReactNode }) {
   return (
@@ -72,7 +71,7 @@ export default function Home() {
       <section id="explore" className={styles.explore} aria-labelledby="explore-title">
         <div className={styles.sectionHeading}>
           <h2 id="explore-title">Explore the universe</h2>
-          <span>{showResearch ? "Five" : "Four"} destinations</span>
+          <span>{showResearch ? "Four" : "Three"} destinations</span>
         </div>
         <ul className={styles.sectors}>
           {sectors.map(({ label, name, href, icon: Icon }) => (
@@ -96,20 +95,12 @@ export default function Home() {
         <Chapter id="work" destination="workshop">
           <Projects index={showResearch ? "02" : "01"} />
         </Chapter>
-        <Chapter id="infrastructure" destination="network">
-          <section className={styles.profile}>
-            <p className={styles.kicker}>{showResearch ? "03" : "02"} / Infrastructure</p>
-            <h2>The Network</h2>
-            <p>Data collection pipelines, database systems and automation behind my research and software.</p>
-            <a href="#work">Explore engineering projects <ArrowUpRight size={16} aria-hidden /></a>
-          </section>
-        </Chapter>
         <Chapter id="blog" destination="archive">
-          <BlogSection index={showResearch ? "04" : "03"} />
+          <BlogSection index={showResearch ? "03" : "02"} />
         </Chapter>
         <Chapter id="about" destination="identity">
           <section className={styles.profile}>
-            <p className={styles.kicker}>{showResearch ? "05" : "04"} / About</p>
+            <p className={styles.kicker}>{showResearch ? "04" : "03"} / About</p>
             <h2>The Identity</h2>
             <p><strong>{name}</strong> is a software engineer and independent researcher designing secure infrastructure, developer tooling, and distributed platforms.</p>
             <div className={styles.profiles}>
