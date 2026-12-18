@@ -18,7 +18,7 @@ const wordmarkOutline = [
   "M269.82 224.61 C274.84 223.31 277.50 219.72 277.50 214.25 C277.50 210.60 276.49 208.10 274.21 206.14 C271.67 203.96 269.83 203.50 263.53 203.50 L258.75 203.50 L258.75 214.25 L258.75 225.00 L263.53 225.00 C267.07 225.00 268.70 224.90 269.82 224.61 Z",
 ].join(" ");
 
-export function IdentityLogo() {
+export function IdentityLogo({ hero = false }: { hero?: boolean }) {
   const id = useId();
   const birds = `${id}-birds`;
   const left = `${id}-left`;
@@ -27,7 +27,7 @@ export function IdentityLogo() {
   return (
     <svg
       className={styles.identityLogo}
-      viewBox="0 0 312.5 236"
+      viewBox={hero ? "0 0 312.5 158" : "0 0 312.5 236"}
       fill="currentColor"
       aria-hidden="true"
       focusable="false"

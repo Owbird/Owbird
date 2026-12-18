@@ -5,7 +5,6 @@ import { ArrowDown, ArrowDownRight, ArrowUpRight, BookOpen, CircleUserRound, Orb
 import { BlogSection } from "@/components/blog-section";
 import { ChapterDiagrams, ChapterVisual, type Destination } from "@/components/chapter-diagrams";
 import { IdentityLogo } from "@/components/identity-logo";
-import { OrbitalHero } from "@/components/orbital-hero";
 import { Projects } from "@/components/projects";
 import { ResearchPapers } from "@/components/research-papers";
 import { SiteLogo } from "@/components/site-logo";
@@ -33,9 +32,6 @@ function Chapter({ id, destination, children }: { id: string; destination: Desti
 export default function Home() {
   return (
     <main className={styles.universe} id="top">
-      <div className={styles.splash} aria-hidden="true">
-        <IdentityLogo />
-      </div>
       <header className={styles.header}>
         <SiteLogo />
         <nav aria-label="Primary" className={styles.nav}>
@@ -47,7 +43,15 @@ export default function Home() {
 
       <section className={styles.hero} aria-labelledby="universe-heading">
         <div className={styles.starfield} aria-hidden="true" />
-        <OrbitalHero />
+        <div className={styles.splash} aria-hidden="true" />
+        <div className={styles.heroEmblem} aria-hidden="true">
+          <div className={styles.emblemOrbits}>
+            <div className={styles.emblemOrbit}><span /></div>
+            <div className={styles.emblemOrbit}><span /></div>
+            <div className={styles.emblemOrbit}><span /></div>
+          </div>
+          <IdentityLogo hero />
+        </div>
         <div className={styles.heroContent}>
           <p className={styles.eyebrow}><span /> Independent digital universe / 001</p>
           <h1 id="universe-heading">

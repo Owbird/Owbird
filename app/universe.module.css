@@ -5,7 +5,8 @@
   --muted: #a2adbd;
   --signal: #f47a32;
   --line: #293441;
-  --intro-reveal: 1s;
+  --intro-reveal: 950ms;
+  --header-height: 4.65rem;
   --gutter: clamp(1.25rem, 5.2vw, 5.5rem);
   min-height: 100vh;
   color: var(--ink);
@@ -23,17 +24,14 @@
   .splash {
     position: fixed;
     inset: 0;
-    z-index: 60;
-    display: grid;
-    place-items: center;
-    overflow: clip;
+    z-index: 2;
+    display: block;
     pointer-events: none;
-    background: radial-gradient(ellipse at center, #302322, var(--void) 64%);
-    animation: splash-exit 450ms ease var(--intro-reveal) both;
+    background: radial-gradient(ellipse at center, #242536, var(--void) 65%);
+    animation: splash-exit 640ms ease var(--intro-reveal) both;
   }
 
-  .splash .identityLogo { width: min(58vw, 19rem); }
-  .universe:focus-within .splash { display: none; }
+  .universe:is(:focus-within, :has(:target:not(#top))) .splash { display: none; }
 }
 
 @keyframes splash-exit {
@@ -50,7 +48,7 @@
 .header {
   position: relative;
   z-index: 2;
-  height: 4.65rem;
+  height: var(--header-height);
   padding-inline: var(--gutter);
   border-bottom: 1px solid var(--line);
   background: var(--void);
@@ -84,11 +82,15 @@
 }
 
 .hero {
+  --hero-height: min(44rem, calc(100svh - var(--header-height)));
+  --emblem-x: 73vw;
+  --emblem-y: calc(var(--hero-height) * 0.49);
   isolation: isolate;
   position: relative;
+  z-index: 3;
   display: grid;
   align-items: center;
-  min-height: min(44rem, calc(100svh - 4.65rem));
+  min-height: var(--hero-height);
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: radial-gradient(ellipse at 71% 49%, #14243a 0%, #0b111c 36%, var(--void) 68%);
@@ -129,55 +131,113 @@
   46% { opacity: 0.83; }
 }
 
-.hero :global(.orbital-visual) {
+.heroEmblem {
   position: absolute;
-  inset: 2% 1% 5% 39%;
-  touch-action: pan-y;
-  z-index: 0;
-}
-
-.hero :global(.orbital-visual[data-live="true"]) { cursor: grab; }
-.hero :global(.orbital-visual[data-live="true"]:active) { cursor: grabbing; }
-
-.hero :global(.orbital-fallback) {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: min(84%, 28rem);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  transition: opacity 400ms ease;
+  top: var(--emblem-y);
+  left: var(--emblem-x);
+  z-index: 3;
+  width: clamp(10rem, 23vw, 22rem);
+  translate: -50% -50%;
   pointer-events: none;
+  isolation: isolate;
 }
 
-.hero :global(.orbital-visual[data-live="true"] .orbital-fallback) { opacity: 0; }
+.heroEmblem .identityWordmark { opacity: 0; }
 
-.hero :global(.orbital-fallback)::before {
+@keyframes splash-wordmark {
+  0%, 100% { opacity: 0; }
+  30%, 78% { opacity: 1; }
+}
+
+.emblemOrbits {
   position: absolute;
-  inset: 25%;
+  z-index: -1;
+  inset: 50% auto auto 50%;
+  width: 155%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(circle, #d08d6127, #6ea6db20 34%, transparent 66%);
+}
+
+.emblemOrbit {
+  position: absolute;
+  inset: 4%;
+  transform: rotate(-30deg) scaleY(0.49);
+  border: 1px solid #91b8e07d;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 27%, #55708d 0%, #263448 21%, #0a111c 58%, #5d2f23 95%);
-  box-shadow: 0 0 70px #5a95cb33;
+}
+
+.emblemOrbit:nth-child(2) {
+  inset: 13%;
+  transform: rotate(24deg) scaleY(0.64);
+  border-color: #f4a46b75;
+}
+
+.emblemOrbit:nth-child(3) {
+  inset: 0;
+  transform: rotate(-44deg) scaleY(0.82);
+  border-style: dashed;
+  opacity: 0.35;
+}
+
+.emblemOrbit span {
+  position: absolute;
+  inset: 0;
+  color: #a7d1ff;
+  transform: rotate(30deg);
+}
+
+.emblemOrbit:nth-child(2) span { color: #ffc394; }
+.emblemOrbit:nth-child(3) span { display: none; }
+
+.emblemOrbit span::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0.45rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: currentColor;
+  box-shadow: 0 0 1rem currentColor;
   content: "";
 }
 
-.hero :global(.orbital-fallback i) {
-  position: absolute;
-  inset: 4%;
-  border: 1px solid #78bce880;
-  border-radius: 50%;
-  transform: rotate(-32deg) scaleY(0.64);
+@media screen and (prefers-reduced-motion: no-preference) {
+  .heroEmblem .identityWordmark {
+    animation: splash-wordmark 950ms ease 210ms both;
+  }
+
+  .heroEmblem { animation: emblem-dock 850ms cubic-bezier(0.22, 0.75, 0.23, 1) var(--intro-reveal) both; }
+  .emblemOrbits { animation: orbits-ignite 1.25s ease-out calc(var(--intro-reveal) + 530ms) both; }
+  .emblemOrbit span { animation: orbit-revolution 12s linear infinite; }
+  .emblemOrbit:nth-child(2) span { animation: orbit-revolution 17s linear -7s infinite reverse; }
+
+  .universe:is(:focus-within, :has(:target:not(#top))) :is(
+    .heroEmblem, .heroEmblem :is(.identityBirdLeft, .identityBirdRight, .identityWordmark), .emblemOrbits, .greetingLine
+  ) { animation: none; }
 }
 
-.hero :global(.orbital-fallback i:nth-child(2)) {
-  inset: 12%;
-  border-color: #f47a32;
-  transform: rotate(-45deg) scaleY(0.48);
+@keyframes emblem-dock {
+  from {
+    transform: translate(
+      calc(50vw - var(--emblem-x)),
+      calc(50dvh - var(--header-height) - var(--emblem-y))
+    ) scale(0.82);
+  }
+
+  to { transform: none; }
 }
 
-.hero :global(.orbital-fallback i:nth-child(3)) {
-  inset: 0;
-  border-style: dashed;
-  opacity: 0.48;
+@keyframes orbits-ignite {
+  0% { opacity: 0; scale: 0.72; }
+  42% { opacity: 1; }
+  100% { opacity: 1; scale: 1; }
+}
+
+@keyframes orbit-revolution {
+  from { transform: rotate(30deg); }
+  to { transform: rotate(390deg); }
 }
 
 .heroContent {
@@ -345,11 +405,13 @@
 .footer { padding: 1.5rem var(--gutter); gap: 1rem; border-top: 1px solid var(--line); }
 
 @media (max-width: 650px) {
-  .header { height: 3.7rem; }
+  .universe { --header-height: 3.7rem; }
   .nav { font-size: 0.61rem; }
   .nav a:last-child svg { display: none; }
   .hero {
-    min-height: max(37rem, calc(100svh - 3.7rem));
+    --hero-height: max(37rem, calc(100svh - var(--header-height)));
+    --emblem-x: 50vw;
+    --emblem-y: calc(var(--hero-height) * 0.32);
     align-items: end;
     background: radial-gradient(ellipse at 50% 31%, #203953 0%, var(--void) 70%);
   }
@@ -365,16 +427,12 @@
 
   .heroContent { padding: 0 var(--gutter) 4.45rem; }
   .hero h1 { font-size: clamp(3.2rem, 12vw, 5.1rem); }
-  .hero :global(.orbital-visual) { inset: 0 -5% auto; height: clamp(20rem, 61svh, 34rem); }
-  .hero :global(.orbital-fallback) { width: min(86%, 25rem); }
+  .heroEmblem { width: min(54vw, 15rem); }
+  .emblemOrbits { width: 142%; }
   .status { min-height: 2.8rem; }
   .subhead { max-width: 19rem; }
   .sectionHeading > span { display: none; }
   .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .universe :global(.orbital-fallback) { transition: none; }
 }
 
 .explore {
@@ -541,12 +599,11 @@
 .identityBirdRight { --arrival-x: 15%; --arrival-angle: 9deg; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .splash :is(.identityBirdLeft, .identityBirdRight),
+  .heroEmblem :is(.identityBirdLeft, .identityBirdRight),
   .diagramStage [data-active="true"] :is(.identityBirdLeft, .identityBirdRight) {
     animation: identity-arrival 1s cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
 
-  .splash .identityWordmark,
   .diagramStage [data-active="true"] .identityWordmark {
     animation: identity-wordmark 550ms ease-out 320ms both;
   }
@@ -663,7 +720,7 @@
       animation-range: entry 5% entry 45%;
     }
 
-    .identityWordmark {
+    .chapterVisual .identityWordmark {
       animation: identity-wordmark linear both;
       animation-timeline: --descent;
       animation-range: entry 25% entry 55%;
